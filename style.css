@@ -1,0 +1,7 @@
+/* LIGHT MODE (Default) */
+:root {
+  --c-base: 245 241 232;     /* #F8FAFC - Background halaman */
+  --c-surface: 255 255 255;  /* #FFFFFF - Background card */
+  --c-ink: 15 23 42;         /* #0F172A - Warna teks */
+  --c-accent: 220 38 38;     /* #DC2626 - Merah aksen */
+}

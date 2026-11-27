@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" class="bg-canvas">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayDex — Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="Media/logo.jpg" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @theme {
+        --color-canvas: rgb(var(--c-base));
+        --color-surface: rgb(var(--c-surface));
+        --color-ink: rgb(var(--c-ink));
+        --color-accent: rgb(var(--c-accent));
+
+        --font-display: "Space Grotesk", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+    </style>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="bg-surface py-4 sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between"
+      >
+        <a href="index.html">
+          <h1 class="text-ink font-sans font-extrabold text-2xl">
+            <span class="text-accent">Play</span>Dex
+          </h1>
+        </a>
+
+        <nav class="hidden md:block" aria-label="Main navigation">
+          <ul class="flex gap-6">
+            <li>
+              <a
+                href="index.html"
+                aria-current="page"
+                class="cursor-pointer font-sans text-xl text-ink/85 underline underline-offset-8 decoration-accent/70 hover:text-accent/90"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="explore.html"
+                class="hover:text-accent/90 cursor-pointer font-sans text-xl text-ink/85"
+                >Explore</a
+              >
+            </li>
+            <li>
+              <a
+                href="about.html"
+                class="hover:text-accent/90 cursor-pointer font-sans text-xl text-ink/85"
+                >About</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <nav id="mobile-nav" data-open="false" class="group md:hidden">
+          <button
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="w-[35px] h-[35px] bg-accent flex flex-col items-center justify-center gap-1 p-[6px] rounded-sm cursor-pointer"
+          >
+            <span
+              class="w-full h-[3px] block bg-surface rounded-md transition-transform duration-300 ease-in-out group-data-[open=true]:translate-y-[7px] group-data-[open=true]:rotate-45"
+            ></span>
+            <span
+              class="w-full h-[3px] block bg-surface rounded-md transition-opacity duration-300 ease-in-out group-data-[open=true]:opacity-0"
+            ></span>
+            <span
+              class="w-full h-[3px] block bg-surface rounded-md transition-transform duration-300 ease-in-out group-data-[open=true]:-translate-y-[7px] group-data-[open=true]:-rotate-45"
+            ></span>
+          </button>
+
+          <div
+            id="mobile-menu"
+            class="absolute inset-x-0 top-full bg-surface shadow-lg border-t border-ink/10 grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out group-data-[open=true]:grid-rows-[1fr]"
+          >
+            <div class="overflow-hidden">
+              <ul class="flex flex-col gap-4 px-4 sm:px-6 py-5">
+                <li>
+                  <a
+                    href="index.html"
+                    aria-current="page"
+                    class="block font-sans text-xl text-accent/90 translate-x-1 underline"
+                    >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="explore.html"
+                    class="block font-sans text-xl text-ink/85 hover:text-accent/90 hover:translate-x-1 transition-transform duration-300 ease-in-out"
+                    >Explore</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="about.html"
+                    class="block font-sans text-xl text-ink/85 hover:text-accent/90 hover:translate-x-1 transition-transform duration-300 ease-in-out"
+                    >About</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- hero section -->
+      <section
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 gap-8"
+      >
+        <div>
+          <!-- left side -->
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-[8px] h-[8px] bg-accent"></span>
+            <p class="font-mono text-xs text-ink/90">Game Archive</p>
+          </div>
+          <h2 class="font-display text-7xl mt-4">
+            Find the games that <span class="text-accent/90">stay</span> with
+            you
+          </h2>
+          <p class="mt-6 text-ink/70">
+            PlayDex is a hand-picked, spoiler-light catalog for people who care
+            about worlds, systems, and the stories that linger after the
+            credits. No algorithms. No filler. Just twelve games worth your
+            time.
+          </p>
+          <div class="flex gap-4 mt-8">
+            <a
+              href="explore.html"
+              class="py-[10px] px-[16px] bg-accent text-surface/90 rounded-lg text-sm border-2 border-transparent transition-colors hover:border-ink hover:text-ink"
+              >Browse the archive &#8594;</a
+            >
+            <a
+              href="#editor-picks"
+              class="py-[10px] px-[16px] text-ink rounded-lg text-sm border-1 border-ink/50 hover:text-accent hover:border-accent transition-all"
+              >Editor's picks &#8595;</a
+            >
+          </div>
+
+          <div class="flex mt-8 pt-4 border-t-1 border-ink/30 gap-24">
+            <div class="font-sans text-center">
+              <h6 class="text-sm text-ink/80">Titles</h6>
+              <p class="text-3xl font-semibold">12</p>
+            </div>
+            <div class="font-sans text-center">
+              <h6 class="text-sm text-ink/80">Genres</h6>
+              <p class="text-3xl font-semibold">05</p>
+            </div>
+            <div class="font-sans text-center">
+              <h6 class="text-sm text-ink/80">Developer</h6>
+              <p class="text-3xl font-semibold">12</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- top games -->
+        <div
+          class="h-full flex flex-col bg-surface hover:-translate-y-2 hover:shadow-xl/30 transition-all duration-350 rounded-xl overflow-hidden border-1 border-ink/20 max-w-lg md:justify-self-end"
+        >
+          <article class="flex flex-col">
+            <div
+              class="relative aspect-[16/14] w-full overflow-hidden bg-ink/5"
+            >
+              <img
+                src="https://www.rockstargames.com/VI/_next/static/media/GTAVI_FOB_UltimateEdition_Desktop_en_us.04i20kdr.r_mm.jpg?akim=1&imdensity=1&imwidth=1440"
+                alt="Grand Theft Auto VI"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-300"
+              />
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20"
+              ></div>
+              <div
+                class="absolute top-3 inset-x-3 flex items-center justify-between"
+              >
+                <span
+                  class="px-2 py-0.5 text-[10px] font-mono font-medium uppercase tracking-wider bg-black/60 text-white backdrop-blur-xs rounded"
+                >
+                  Action
+                </span>
+                <span
+                  class="px-2 py-0.5 text-[10px] font-mono font-medium bg-black/60 text-white/90 backdrop-blur-xs rounded"
+                >
+                  2026
+                </span>
+              </div>
+
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex flex-col">
+                <span
+                  class="font-mono text-[10px] uppercase tracking-widest text-white/70"
+                >
+                  Rockstar Games · ACTION
+                </span>
+                <span
+                  class="font-display text-3xl font-bold text-white/40 mt-0.5 select-none"
+                >
+                  GTA
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-1 flex-col p-4">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-display text-base font-bold text-ink leading-snug"
+                >
+                  Grand Theft Auto VI
+                </h3>
+                <span
+                  class="font-mono text-xs font-medium text-ink/70 shrink-0"
+                >
+                  ★ 9.4
+                </span>
+              </div>
+
+              <div class="flex gap-1 my-1">
+                <span
+                  class="text-xs font-mono px-1 border-1 border-ink/40 rounded-sm self-start text-ink/70"
+                  >PC</span
+                >
+                <span
+                  class="text-xs font-mono px-1 border-1 border-ink/40 rounded-sm self-start text-ink/80 select-none"
+                  >PS5</span
+                >
+                <span
+                  class="text-xs font-mono px-1 border-1 border-ink/40 rounded-sm self-start text-ink/80 select-none"
+                  >Xbox Series X</span
+                >
+              </div>
+              <p
+                class="font-sans text-xs text-ink/65 line-clamp-2 leading-relaxed"
+              >
+                A sprawling open-world crime adventure set in the vibrant state
+                of Leonida. Explore the neon-soaked streets of Vice City, pull
+                off high-stakes heists, and navigate the criminal underworld as
+                Lucia and Jason.
+              </p>
+
+              <div
+                class="mt-auto pt-4 flex items-center justify-between border-t border-ink/10"
+              >
+                <a
+                  href="https://www.rockstargames.com/VI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-[11px] font-medium uppercase tracking-wider text-ink hover:text-accent transition-colors"
+                >
+                  VIEW DETAILS →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Editor piscks -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <header>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-[8px] h-[8px] bg-accent"></span>
+            <p class="font-mono text-xs text-ink/90">Editor's choice</p>
+          </div>
+
+          <div
+            class="flex flex-col md:flex-row md:items-center items-start w-full justify-between mt-2"
+          >
+            <h2 class="font-display text-4xl font-bold">Featured this week</h2>
+
+            <a
+              href="explore.html"
+              class="font-mono text-sm text-ink/90 hover:text-accent"
+              >View all 12 titles &#8594;</a
+            >
+          </div>
+        </header>
+
+        <div
+          id="editor-picks"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6"
+        ></div>
+      </section>
+
+      <section class="bg-surface/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <header>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-[8px] h-[8px] bg-accent"></span>
+              <p class="font-mono text-xs text-ink/90">Pick Your Vibe</p>
+            </div>
+
+            <h2 class="font-display text-4xl font-bold mt-2">All Genres</h2>
+          </header>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-6"
+          >
+            <article
+              class="bg-surface p-4 rounded-xl border-1 border-ink/70 hover:border-accent hover:-translate-y-2 transition-all duration-300 ease-in-out"
+            >
+              <h3 class="font-mono text-2xl font-bold text-ink/90">RPG</h3>
+              <p class="mt-2 text-ink/70 font-display">
+                Deep worlds, meaningful choices, and characters that stay with
+                you.
+              </p>
+              <p class="mt-4 text-xs font-mono text-ink/70">3 Titles</p>
+            </article>
+            <article
+              class="bg-surface p-4 rounded-xl border-1 border-ink/70 hover:border-accent hover:-translate-y-2 transition-all duration-300 ease-in-out"
+            >
+              <h3 class="font-mono text-2xl font-bold text-ink/90">Action</h3>
+              <p class="mt-2 text-ink/70 font-display">
+                Fast, skill-driven combat that rewards precision and momentum.
+              </p>
+              <p class="mt-4 text-xs font-mono text-ink/70">2 Titles</p>
+            </article>
+            <article
+              class="bg-surface p-4 rounded-xl border-1 border-ink/70 hover:border-accent hover:-translate-y-2 transition-all duration-300 ease-in-out"
+            >
+              <h3 class="font-mono text-2xl font-bold text-ink/90">Indie</h3>
+              <p class="mt-2 text-ink/70 font-display">
+                Small teams, bold ideas, and distinctive personal perspectives.
+              </p>
+              <p class="mt-4 text-xs font-mono text-ink/70">2 Titles</p>
+            </article>
+            <article
+              class="bg-surface p-4 rounded-xl border-1 border-ink/70 hover:border-accent hover:-translate-y-2 transition-all duration-300 ease-in-out"
+            >
+              <h3 class="font-mono text-2xl font-bold text-ink/90">Strategy</h3>
+              <p class="mt-2 text-ink/70 font-display">
+                Thoughtful tactics, long-term planning, and decisions.
+              </p>
+              <p class="mt-4 text-xs font-mono text-ink/70">2 Titles</p>
+            </article>
+            <article
+              class="bg-surface p-4 rounded-xl border-1 border-ink/70 hover:border-accent hover:-translate-y-2 transition-all duration-300 ease-in-out"
+            >
+              <h3 class="font-mono text-2xl font-bold text-ink/90">Sci-Fi</h3>
+              <p class="mt-2 text-ink/70 font-display">
+                Strange futures, distant worlds, and stories about being human.
+              </p>
+              <p class="mt-4 text-xs font-mono text-ink/70">3 Titles</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-4 sm:px-6 lg:px-8">
+        <div
+          class="max-w-7xl mx-auto bg-surface mt-16 rounded-2xl p-8 flex md:justify-between md:items-center flex-col md:flex-row gap-6 mb-16"
+        >
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-[8px] h-[8px] bg-accent"></span>
+              <p class="font-mono text-xs text-ink/90">Behind the Index</p>
+            </div>
+
+            <h2 class="font-display text-4xl font-bold mt-2">
+              Curated for Players
+            </h2>
+
+            <p class="text-ink/70 font-display mt-2">
+              An independent game index built to help you discover standout
+              titles without the noise.
+            </p>
+          </div>
+
+          <div class="">
+            <a
+              href="about.html"
+              class="inline-block bg-accent text-surface font-bold py-2 px-4 rounded-lg hover:text-ink/70 transition-colors duration-300 border-1 border-transparent hover:border-ink/70"
+            >
+              Learn more &#8594;
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-canvas text-ink mt-16 border-t border-ink/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+          <div class="md:col-span-2">
+            <h2 class="font-sans font-extrabold text-2xl">
+              <span class="text-accent">Play</span>Dex
+            </h2>
+            <p class="font-sans text-sm text-ink/70 mt-3 max-w-sm">
+              A hand-picked, spoiler-light game archive. No algorithms, no
+              filler — just twelve games worth your time.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent">
+              Navigate
+            </h3>
+            <ul class="flex flex-col gap-2 mt-4 font-sans text-sm text-ink/80">
+              <li>
+                <a href="index.html" class="hover:text-accent transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="explore.html"
+                  class="hover:text-accent transition-colors"
+                  >Explore</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="hover:text-accent transition-colors"
+                  >About</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div
+          class="mt-10 pt-6 border-t border-ink/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
+        >
+          <p class="font-mono text-xs text-ink/60">
+            © 2026 PlayDex. Curated for players.
+          </p>
+          <p class="font-mono text-xs text-ink/60">
+            Built for discovery, not rankings.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="bg-canvas">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayDex — Explore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="Media/logo.jpg" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+
+      @theme {
+        --color-canvas: rgb(var(--c-base));
+        --color-surface: rgb(var(--c-surface));
+        --color-ink: rgb(var(--c-ink));
+        --color-accent: rgb(var(--c-accent));
+
+        --font-display: "Space Grotesk", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+    </style>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="bg-surface py-4 sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between"
+      >
+        <a href="index.html">
+          <h1 class="text-ink font-sans font-extrabold text-2xl">
+            <span class="text-accent">Play</span>Dex
+          </h1>
+        </a>
+
+        <nav class="hidden md:block" aria-label="Main navigation">
+          <ul class="flex gap-6">
+            <li>
+              <a
+                href="index.html"
+                class="hover:text-accent/90 cursor-pointer font-sans text-xl text-ink/85"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="explore.html"
+                aria-current="page"
+                class="cursor-pointer font-sans text-xl text-ink/85 underline underline-offset-8 decoration-accent/70 hover:text-accent/90"
+                >Explore</a
+              >
+            </li>
+            <li>
+              <a
+                href="about.html"
+                class="hover:text-accent/90 cursor-pointer font-sans text-xl text-ink/85"
+                >About</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <nav id="mobile-nav" data-open="false" class="group md:hidden">
+          <button
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="w-[35px] h-[35px] bg-accent flex flex-col items-center justify-center gap-1 p-[6px] rounded-sm cursor-pointer"
+          >
+            <span
+              class="w-full h-[3px] block bg-surface rounded-md transition-transform duration-300 ease-in-out group-data-[open=true]:translate-y-[7px] group-data-[open=true]:rotate-45"
+            ></span>
+            <span
+              class="w-full h-[3px] block bg-surface rounded-md transition-opacity duration-300 ease-in-out group-data-[open=true]:opacity-0"
+            ></span>
+            <span
+              class="w-full h-[3px] block bg-surface rounded-md transition-transform duration-300 ease-in-out group-data-[open=true]:-translate-y-[7px] group-data-[open=true]:-rotate-45"
+            ></span>
+          </button>
+
+          <div
+            id="mobile-menu"
+            class="absolute inset-x-0 top-full bg-surface shadow-lg border-t border-ink/10 grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out group-data-[open=true]:grid-rows-[1fr]"
+          >
+            <div class="overflow-hidden">
+              <ul class="flex flex-col gap-4 px-4 sm:px-6 py-5">
+                <li>
+                  <a
+                    href="index.html"
+                    class="block font-sans text-xl text-ink/85 hover:text-accent/90 hover:translate-x-1 transition-transform duration-300 ease-in-out"
+                    >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="explore.html"
+                    aria-current="page"
+                    class="block font-sans text-xl text-accent/90 translate-x-1 underline"
+                    >Explore</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="about.html"
+                    class="block font-sans text-xl text-ink/85 hover:text-accent/90 hover:translate-x-1 transition-transform duration-300 ease-in-out"
+                    >About</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="border-b border-ink/20">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4"
+        >
+          <div class="max-w-3xl">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-[8px] h-[8px] bg-accent"></span>
+              <p class="font-mono text-xs text-ink/90">Explore / The archive</p>
+            </div>
+            <h2 class="font-display text-7xl font-bold mt-2 text-ink">
+              The whole <span class="text-accent">collection</span>
+            </h2>
+            <p class="mt-4 text-ink/80">
+              Twelve games, hand-picked and free of spoilers. Browse each
+              dossier for the essentials — genre, platforms, developer, and an
+              honest pitch — then decide what deserves your time next.
+            </p>
+          </div>
+
+          <div class="flex mt-8 pt-4 gap-16 shrink-0">
+            <div class="font-mono text-center">
+              <h6 class="text-sm text-ink/80">Titles</h6>
+              <p class="text-3xl font-semibold">12</p>
+            </div>
+            <div class="font-mono text-center">
+              <h6 class="text-sm text-ink/80">Genres</h6>
+              <p class="text-3xl font-semibold">05</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="card-container"
+        class="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 gap-8 md:gap-4 lg:gap-6 py-12"
+      ></section>
+    </main>
+
+    <footer class="bg-canvas text-ink mt-16 border-t border-ink/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+          <div class="md:col-span-2">
+            <h2 class="font-sans font-extrabold text-2xl">
+              <span class="text-accent">Play</span>Dex
+            </h2>
+            <p class="font-sans text-sm text-ink/70 mt-3 max-w-sm">
+              A hand-picked, spoiler-light game archive. No algorithms, no
+              filler — just twelve games worth your time.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent">
+              Navigate
+            </h3>
+            <ul class="flex flex-col gap-2 mt-4 font-sans text-sm text-ink/80">
+              <li>
+                <a href="index.html" class="hover:text-accent transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="explore.html"
+                  class="hover:text-accent transition-colors"
+                  >Explore</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="hover:text-accent transition-colors"
+                  >About</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div
+          class="mt-10 pt-6 border-t border-ink/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
+        >
+          <p class="font-mono text-xs text-ink/60">
+            © 2026 PlayDex. Curated for players.
+          </p>
+          <p class="font-mono text-xs text-ink/60">
+            Built for discovery, not rankings.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
